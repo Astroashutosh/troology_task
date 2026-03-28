@@ -75,6 +75,8 @@
 
     @if(auth()->user()->role->name == 'Admin')
         <a href="/users">Users</a>
+            <a href="/all-teams">All Teams</a>
+          <a href="/all-projects">All Projects</a>
     @endif
 
     @if(auth()->user()->role->name == 'Team Leader')

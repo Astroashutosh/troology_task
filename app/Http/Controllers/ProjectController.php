@@ -32,6 +32,18 @@ class ProjectController extends Controller
         return back()->with('success', 'Project Created');
     }
 
+public function update(Request $req, $id)
+{
+    $req->validate([
+        'name' => 'required',
+        'team_id' => 'required'
+    ]);
+
+    Project::find($id)->update($req->all());
+
+    return back()->with('success', 'Project Updated');
+}
+
     public function destroy($id)
     {
         Project::find($id)->delete();

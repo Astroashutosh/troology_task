@@ -26,6 +26,9 @@ Route::middleware(['auth'])->group(function () {
 
         Route::get('/users', [AdminController::class, 'users']);
         Route::post('/assign-role', [AdminController::class, 'assignRole']);
+    Route::get('/all-teams', [AdminController::class, 'allTeams']);
+    Route::get('/all-projects', [AdminController::class, 'allProjects']);
+ 
 
     });
 
@@ -37,18 +40,24 @@ Route::middleware(['auth'])->group(function () {
         Route::delete('/teams/{id}', [TeamController::class, 'destroy']);
 
         Route::post('/teams/{id}/add-member', [TeamController::class, 'addMember']);
-
+        Route::post('/teams/{team}/remove-member/{user}', [TeamController::class, 'removeMember']);
+        Route::put('/teams/{id}', [TeamController::class, 'update']);
         Route::get('/projects', [ProjectController::class, 'index']);
         Route::post('/projects', [ProjectController::class, 'store']);
+        Route::put('/projects/{id}', [ProjectController::class, 'update']);
         Route::delete('/projects/{id}', [ProjectController::class, 'destroy']);
 
     });
 
     Route::middleware('role:Member')->group(function () {
 
-        Route::get('/my-projects', function () {
-            return view('member.dashboard');
-        });
+       Route::get('/my-projects', function () {
+
+    $projects = auth()->user()->teams->flatMap->projects;
+
+    return view('member.projects', compact('projects'));
+
+});
 
     });
 

@@ -24,4 +24,18 @@ class AdminController extends Controller
 
         return back()->with('success', 'Role Updated');
     }
+
+public function allTeams()
+{
+    $teams = \App\Models\Team::with('creator')->get();
+    return view('admin.teams', compact('teams'));
+}
+
+public function allProjects()
+{
+    $projects = \App\Models\Project::with('team')->get();
+    return view('admin.projects', compact('projects'));
+}
+
+
 }

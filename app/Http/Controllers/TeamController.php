@@ -38,6 +38,26 @@ class TeamController extends Controller
         return back()->with('success', 'Member Added');
     }
 
+public function removeMember($team_id, $user_id)
+{
+    $team = Team::find($team_id);
+    $team->users()->detach($user_id);
+
+    return back()->with('success', 'Member Removed');
+}
+
+
+public function update(Request $req, $id)
+{
+    $team = Team::find($id);
+    $team->update([
+        'name' => $req->name
+    ]);
+
+    return back()->with('success', 'Updated');
+}
+
+
     public function destroy($id)
     {
         Team::find($id)->delete();
