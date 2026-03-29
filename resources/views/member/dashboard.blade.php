@@ -6,7 +6,6 @@
     👤 Member Dashboard
 </h2>
 
-<!-- WELCOME CARD -->
 <div class="bg-gradient-to-r from-indigo-500 to-purple-600 text-white p-6 rounded-xl shadow mb-6">
     <h3 class="text-lg">Welcome back 👋</h3>
     <h2 class="text-2xl font-bold mt-1">
@@ -17,10 +16,8 @@
     </p>
 </div>
 
-<!-- QUICK INFO -->
 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
-    <!-- Access Card -->
     <div class="bg-white shadow rounded-xl p-5 border">
         <h4 class="font-semibold text-gray-700 mb-3">📌 Your Access</h4>
 
@@ -32,7 +29,6 @@
         </ul>
     </div>
 
-    <!-- Action Card -->
     <div class="bg-white shadow rounded-xl p-5 border">
         <h4 class="font-semibold text-gray-700 mb-3">🚀 Quick Action</h4>
 

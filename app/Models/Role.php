@@ -8,7 +8,6 @@ class Role extends Model
 {
     protected $fillable = ['name'];
 
-    // One Role → Many Users
     public function users()
     {
         return $this->hasMany(User::class);

@@ -6,7 +6,6 @@
     👥 Teams
 </h2>
 
-<!-- CREATE TEAM -->
 <div class="bg-white shadow rounded-xl p-5 mb-6">
 
     <h4 class="text-lg font-semibold mb-3">Create Team</h4>
@@ -28,12 +27,10 @@
 
 </div>
 
-<!-- TEAM LIST -->
 <div class="bg-white shadow rounded-xl overflow-hidden">
 
     <table class="min-w-full">
 
-        <!-- HEADER -->
         <thead class="bg-gray-100 text-gray-600 text-sm uppercase">
             <tr>
                 <th class="px-6 py-3 text-left">Team</th>
@@ -42,21 +39,17 @@
             </tr>
         </thead>
 
-        <!-- BODY -->
         <tbody class="text-gray-700">
 
             @forelse($teams as $team)
                 <tr class="border-b hover:bg-gray-50 transition">
 
-                    <!-- TEAM NAME -->
                     <td class="px-6 py-4 font-medium">
                         {{ $team->name }}
                     </td>
 
-                    <!-- MEMBERS -->
                     <td class="px-6 py-4">
 
-                        <!-- Existing Members -->
                         <div class="space-y-2">
                             @foreach($team->users as $user)
                                 <div class="flex justify-between items-center bg-gray-100 px-3 py-1 rounded-lg">
@@ -75,7 +68,6 @@
                             @endforeach
                         </div>
 
-                        <!-- ADD MEMBER -->
                         <form method="POST" action="/teams/{{ $team->id }}/add-member" class="mt-3 flex gap-2">
                             @csrf
 
@@ -92,10 +84,8 @@
 
                     </td>
 
-                    <!-- ACTIONS -->
                     <td class="px-6 py-4">
 
-                        <!-- UPDATE -->
                         <form method="POST" action="/teams/{{ $team->id }}" class="mb-2 flex gap-2">
                             @csrf
                             @method('PUT')
@@ -112,7 +102,6 @@
                             </button>
                         </form>
 
-                        <!-- DELETE -->
                         <form method="POST" action="/teams/{{ $team->id }}">
                             @csrf
                             @method('DELETE')

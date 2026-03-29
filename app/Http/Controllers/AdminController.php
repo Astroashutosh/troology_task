@@ -4,6 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use App\Models\Role;
+use App\Models\Team;
+use App\Models\Project;
+
 use Illuminate\Http\Request;
 
 class AdminController extends Controller
@@ -27,13 +30,13 @@ class AdminController extends Controller
 
 public function allTeams()
 {
-    $teams = \App\Models\Team::with('creator')->get();
+    $teams = Team::with('creator')->get();
     return view('admin.teams', compact('teams'));
 }
 
 public function allProjects()
 {
-    $projects = \App\Models\Project::with('team')->get();
+    $projects = Project::with('team')->get();
     return view('admin.projects', compact('projects'));
 }
 

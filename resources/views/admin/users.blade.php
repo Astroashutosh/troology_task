@@ -12,7 +12,7 @@
 
     <table class="min-w-full">
 
-        <!-- HEADER -->
+    
         <thead class="bg-gray-100 text-gray-600 text-sm uppercase">
             <tr>
                 <th class="px-6 py-3 text-left">Name</th>
@@ -22,23 +22,23 @@
             </tr>
         </thead>
 
-        <!-- BODY -->
+       
         <tbody class="text-gray-700">
 
             @forelse($users as $user)
                 <tr class="border-b hover:bg-gray-50 transition">
 
-                    <!-- NAME -->
+                  
                     <td class="px-6 py-4 font-medium">
                         {{ $user->name }}
                     </td>
 
-                    <!-- EMAIL -->
+             
                     <td class="px-6 py-4">
                         {{ $user->email }}
                     </td>
 
-                    <!-- ROLE BADGE -->
+              
                     <td class="px-6 py-4">
                         <span class="px-3 py-1 text-xs rounded-full
                             @if($user->role->name == 'Admin') bg-red-100 text-red-600
@@ -50,7 +50,7 @@
                         </span>
                     </td>
 
-                    <!-- CHANGE ROLE -->
+                
                     <td class="px-6 py-4">
 
                         <form method="POST" action="/assign-role" class="flex items-center gap-2">

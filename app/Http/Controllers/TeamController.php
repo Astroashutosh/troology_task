@@ -33,8 +33,8 @@ class TeamController extends Controller
     public function addMember(Request $req, $id)
     {
         $team = Team::find($id);
-        $team->users()->attach($req->user_id);
-
+      
+ $team->users()->syncWithoutDetaching([$req->user_id]);
         return back()->with('success', 'Member Added');
     }
 

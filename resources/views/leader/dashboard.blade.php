@@ -8,7 +8,6 @@
 
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
 
-    <!-- YOUR TEAMS -->
     <div class="bg-white rounded-xl shadow p-5 border hover:shadow-lg transition">
         <div class="flex justify-between items-center">
             <h5 class="text-gray-500 text-sm uppercase">Your Teams</h5>
@@ -24,7 +23,6 @@
         </p>
     </div>
 
-    <!-- YOUR PROJECTS -->
     <div class="bg-white rounded-xl shadow p-5 border hover:shadow-lg transition">
         <div class="flex justify-between items-center">
             <h5 class="text-gray-500 text-sm uppercase">Your Projects</h5>

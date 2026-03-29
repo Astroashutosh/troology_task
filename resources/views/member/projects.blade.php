@@ -12,7 +12,6 @@
 
     <table class="min-w-full">
 
-        <!-- HEADER -->
         <thead class="bg-gray-50 text-gray-600 text-xs uppercase">
             <tr>
                 <th class="px-6 py-3 text-left">Project</th>
@@ -21,25 +20,21 @@
             </tr>
         </thead>
 
-        <!-- BODY -->
         <tbody class="text-gray-700 text-sm">
 
             @forelse($projects as $project)
                 <tr class="border-b hover:bg-gray-50 transition">
 
-                    <!-- NAME -->
                     <td class="px-6 py-4 font-medium">
                         {{ $project->name }}
                     </td>
 
-                    <!-- TEAM -->
                     <td class="px-6 py-4">
                         <span class="bg-indigo-100 text-indigo-600 px-2 py-1 rounded text-xs">
                             {{ $project->team->name ?? 'N/A' }}
                         </span>
                     </td>
 
-                    <!-- DESCRIPTION -->
                     <td class="px-6 py-4 text-gray-500 text-xs">
                         {{ $project->description }}
                     </td>

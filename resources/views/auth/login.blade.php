@@ -59,18 +59,15 @@
 
 <body class="min-h-screen flex items-center justify-center bg-gradient-to-tr from-purple-600 via-indigo-600 to-blue-500">
 
-    <!-- Background Blur Circles -->
     <div class="absolute w-72 h-72 bg-white/20 rounded-full blur-3xl top-10 left-10"></div>
     <div class="absolute w-72 h-72 bg-white/20 rounded-full blur-3xl bottom-10 right-10"></div>
 
-    <!-- Login Card -->
     <div class="relative z-10 bg-white/20 backdrop-blur-xl shadow-2xl rounded-2xl p-8 w-full max-w-sm border border-white/30">
 
         <h2 class="text-2xl font-bold text-center text-white mb-6">
             🚀 Welcome Back
         </h2>
 
-        <!-- Alerts -->
         @if(session('success'))
             <div class="bg-green-200 text-green-800 px-3 py-2 rounded mb-3 text-sm">
                 {{ session('success') }}
@@ -94,7 +91,6 @@
         <form method="POST" action="/login" class="space-y-5">
             @csrf
 
-            <!-- Email -->
             <div class="relative">
                 <input 
                     type="email" 
@@ -108,7 +104,6 @@
                 </label>
             </div>
 
-            <!-- Password -->
             <div class="relative">
                 <input 
                     type="password" 
@@ -122,7 +117,7 @@
                 </label>
             </div>
 
-            <!-- Button -->
+         
             <button 
                 class="w-full bg-white text-indigo-600 font-semibold py-2 rounded-lg hover:bg-gray-100 transition shadow-lg"
             >
@@ -131,7 +126,7 @@
 
         </form>
 
-        <!-- Footer -->
+      
         <p class="text-center text-white/80 text-sm mt-5">
             Don’t have an account?
             <a href="/register" class="font-semibold underline">

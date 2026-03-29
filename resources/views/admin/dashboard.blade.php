@@ -10,7 +10,7 @@
 
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
 
-    <!-- USERS -->
+  
     <div class="bg-white rounded-xl shadow p-5 border hover:shadow-lg transition">
         <div class="flex justify-between items-center">
             <h5 class="text-gray-500 text-sm uppercase">Total Users</h5>
@@ -24,7 +24,7 @@
         <p class="text-xs text-gray-400 mt-1">All registered users</p>
     </div>
 
-    <!-- TEAMS -->
+  
     <div class="bg-white rounded-xl shadow p-5 border hover:shadow-lg transition">
         <div class="flex justify-between items-center">
             <h5 class="text-gray-500 text-sm uppercase">Total Teams</h5>
@@ -38,7 +38,7 @@
         <p class="text-xs text-gray-400 mt-1">All created teams</p>
     </div>
 
-    <!-- PROJECTS -->
+  
     <div class="bg-white rounded-xl shadow p-5 border hover:shadow-lg transition">
         <div class="flex justify-between items-center">
             <h5 class="text-gray-500 text-sm uppercase">Total Projects</h5>
