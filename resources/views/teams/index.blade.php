@@ -1,118 +1,142 @@
-{{-- @extends('layouts.app')
-
-@section('content')
-
-<h3>Teams</h3>
-
-<form method="POST" action="/teams">
-    @csrf
-    <input type="text" name="name" placeholder="Team Name" class="form-control mb-2">
-    <button class="btn btn-success">Create Team</button>
-</form>
-
-<table class="table mt-4">
-<tr>
-    <th>Name</th>
-    <th>Action</th>
-</tr>
-
-@foreach($teams as $team)
-<tr>
-    <td>{{ $team->name }}</td>
-    <td>
-        <form method="POST" action="/teams/{{ $team->id }}">
-            @csrf
-            @method('DELETE')
-            <button class="btn btn-danger btn-sm">Delete</button>
-        </form>
-    </td>
-</tr>
-@endforeach
-
-</table>
-
-@endsection --}}
-
-
-
-
-
-
 @extends('layouts.app')
 
 @section('content')
 
-<h3>Teams</h3>
+<h2 class="text-2xl font-bold text-gray-800 mb-6">
+    👥 Teams
+</h2>
 
-{{-- Create Team --}}
-<form method="POST" action="/teams">
-    @csrf
-    <input type="text" name="name" placeholder="Team Name" class="form-control mb-2">
-    <button class="btn btn-success">Create Team</button>
-</form>
+<!-- CREATE TEAM -->
+<div class="bg-white shadow rounded-xl p-5 mb-6">
 
-<table class="table mt-4">
-<tr>
-    <th>Name</th>
-    <th>Members</th>
-    <th>Action</th>
-</tr>
+    <h4 class="text-lg font-semibold mb-3">Create Team</h4>
 
-@foreach($teams as $team)
-<tr>
+    <form method="POST" action="/teams" class="flex gap-3">
+        @csrf
 
-    {{-- Team Name --}}
-    <td>{{ $team->name }}</td>
+        <input 
+            type="text" 
+            name="name" 
+            placeholder="Team Name"
+            class="flex-1 border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+        >
 
-    {{-- Members --}}
-    <td>
-        @foreach($team->users as $user)
-            <div class="d-flex justify-content-between align-items-center mb-1">
-                {{ $user->name }}
+        <button class="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 transition">
+            Create
+        </button>
+    </form>
 
-                {{-- REMOVE MEMBER --}}
-                <form method="POST" action="/teams/{{ $team->id }}/remove-member/{{ $user->id }}">
-                    @csrf
-                    <button class="btn btn-danger btn-sm">Remove</button>
-                </form>
-            </div>
-        @endforeach
+</div>
 
-        {{-- ADD MEMBER --}}
-        <form method="POST" action="/teams/{{ $team->id }}/add-member">
-            @csrf
-            <select name="user_id" class="form-control mb-2">
-                @foreach($users as $user)
-                    <option value="{{ $user->id }}">{{ $user->name }}</option>
-                @endforeach
-            </select>
-            <button class="btn btn-primary btn-sm">Add Member</button>
-        </form>
-    </td>
+<!-- TEAM LIST -->
+<div class="bg-white shadow rounded-xl overflow-hidden">
 
-    {{-- ACTION --}}
-    <td>
+    <table class="min-w-full">
 
-        {{-- UPDATE TEAM --}}
-        <form method="POST" action="/teams/{{ $team->id }}" class="mb-2">
-            @csrf
-            @method('PUT')
-            <input name="name" value="{{ $team->name }}" class="form-control mb-1">
-            <button class="btn btn-warning btn-sm">Update</button>
-        </form>
+        <!-- HEADER -->
+        <thead class="bg-gray-100 text-gray-600 text-sm uppercase">
+            <tr>
+                <th class="px-6 py-3 text-left">Team</th>
+                <th class="px-6 py-3 text-left">Members</th>
+                <th class="px-6 py-3 text-left">Actions</th>
+            </tr>
+        </thead>
 
-        {{-- DELETE TEAM --}}
-        <form method="POST" action="/teams/{{ $team->id }}">
-            @csrf
-            @method('DELETE')
-            <button class="btn btn-danger btn-sm">Delete</button>
-        </form>
+        <!-- BODY -->
+        <tbody class="text-gray-700">
 
-    </td>
+            @forelse($teams as $team)
+                <tr class="border-b hover:bg-gray-50 transition">
 
-</tr>
-@endforeach
+                    <!-- TEAM NAME -->
+                    <td class="px-6 py-4 font-medium">
+                        {{ $team->name }}
+                    </td>
 
-</table>
+                    <!-- MEMBERS -->
+                    <td class="px-6 py-4">
+
+                        <!-- Existing Members -->
+                        <div class="space-y-2">
+                            @foreach($team->users as $user)
+                                <div class="flex justify-between items-center bg-gray-100 px-3 py-1 rounded-lg">
+
+                                    <span class="text-sm">{{ $user->name }}</span>
+
+                                    <!-- REMOVE -->
+                                    <form method="POST" action="/teams/{{ $team->id }}/remove-member/{{ $user->id }}">
+                                        @csrf
+                                        <button class="text-red-500 text-xs hover:underline">
+                                            Remove
+                                        </button>
+                                    </form>
+
+                                </div>
+                            @endforeach
+                        </div>
+
+                        <!-- ADD MEMBER -->
+                        <form method="POST" action="/teams/{{ $team->id }}/add-member" class="mt-3 flex gap-2">
+                            @csrf
+
+                            <select name="user_id" class="border rounded-lg px-2 py-1 text-sm w-full">
+                                @foreach($users as $user)
+                                    <option value="{{ $user->id }}">{{ $user->name }}</option>
+                                @endforeach
+                            </select>
+
+                            <button class="bg-blue-500 text-white px-3 py-1 rounded-lg text-sm hover:bg-blue-600">
+                                Add
+                            </button>
+                        </form>
+
+                    </td>
+
+                    <!-- ACTIONS -->
+                    <td class="px-6 py-4">
+
+                        <!-- UPDATE -->
+                        <form method="POST" action="/teams/{{ $team->id }}" class="mb-2 flex gap-2">
+                            @csrf
+                            @method('PUT')
+
+                            <input 
+                                type="text" 
+                                name="name" 
+                                value="{{ $team->name }}"
+                                class="border rounded-lg px-2 py-1 text-sm w-full"
+                            >
+
+                            <button class="bg-yellow-500 text-white px-3 py-1 rounded-lg text-sm hover:bg-yellow-600">
+                                Update
+                            </button>
+                        </form>
+
+                        <!-- DELETE -->
+                        <form method="POST" action="/teams/{{ $team->id }}">
+                            @csrf
+                            @method('DELETE')
+
+                            <button class="bg-red-500 text-white px-3 py-1 rounded-lg text-sm hover:bg-red-600">
+                                Delete
+                            </button>
+                        </form>
+
+                    </td>
+
+                </tr>
+            @empty
+                <tr>
+                    <td colspan="3" class="text-center py-6 text-gray-500">
+                        No Teams Found 🚫
+                    </td>
+                </tr>
+            @endforelse
+
+        </tbody>
+
+    </table>
+
+</div>
 
 @endsection
